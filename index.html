@@ -49,12 +49,12 @@
   <header class="w-full max-w-2xl flex justify-between items-center py-2 px-4 bg-white/80 rounded-full shadow-sm border-2 border-amber-200 z-10">
     <div class="flex items-center gap-2">
       <span class="text-3xl">🎉</span>
-      <h1 class="text-xl font-bold text-amber-600">どっちかな？クイズ  　問題は右の歯車を押して作ってください！</h1>
+      <h1 class="text-xl font-bold text-amber-600">どっちかな？クイズ</h1>
     </div>
     
     <div class="flex items-center gap-2">
-      <!-- 保護者専用：設定（クイズをつくる・設定変更）ボタン -->
-      <button id="btn-open-settings" class="w-10 h-10 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center text-lg transition shadow-sm border border-amber-200" title="もんだいをつくる">
+      <!-- 保護者専用：設定ボタン -->
+      <button id="btn-open-settings" class="w-10 h-10 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center text-lg transition shadow-sm border border-amber-200" title="せってい">
         <i class="fas fa-cog"></i>
       </button>
 
@@ -70,7 +70,7 @@
   <!-- メインコンテンツ -->
   <main class="flex-1 w-full max-w-2xl flex flex-col justify-center items-center my-4 z-10">
     
-    <!-- 1. お子様用のスタート画面（ボタンは1つだけ！） -->
+    <!-- 1. お子様用のスタート画面 -->
     <div id="screen-start" class="w-full flex flex-col items-center text-center gap-8 py-8 animate-pop-in">
       <div class="relative">
         <span class="text-8xl animate-bounce-slow inline-block">🦁</span>
@@ -83,47 +83,63 @@
         <p class="text-amber-600 text-lg font-bold">おとをよくきいて、えらんでね！</p>
       </div>
 
-      <!-- デカデカ「スタートする」ボタン -->
       <button id="btn-start-game" class="bubble-btn px-12 py-6 bg-gradient-to-r from-orange-400 to-amber-500 text-white font-bold text-3xl rounded-full shadow-[0_10px_0_#d97706] hover:shadow-[0_5px_0_#d97706] hover:translate-y-1 active:translate-y-2 border-4 border-white transition-all duration-150 flex items-center gap-3">
         <i class="fas fa-play"></i>
         <span>スタートする！</span>
       </button>
 
-      <!-- 音声出力アクティベート（隠れたやさしさ：音がでないとき用の対策も配置） -->
       <button id="btn-sound-test" class="text-xs text-amber-700/80 bg-white/60 hover:bg-white px-4 py-2 rounded-full border border-amber-200 transition flex items-center gap-2">
         <i class="fas fa-volume-up"></i>
         <span>おとが出るか、ためす</span>
       </button>
     </div>
 
-    <!-- 2. 【⚙️ 設定・カスタム問題作成画面】（歯車を押したときだけ表示） -->
-    <div id="screen-custom-maker" class="hidden w-full bg-white rounded-3xl p-6 shadow-xl border-4 border-emerald-300 flex flex-col gap-4 max-w-2xl max-h-[85vh] overflow-y-auto animate-pop-in">
+    <!-- 2. 【⚙️ ほごしゃ向け設定・問題づくり】 -->
+    <div id="screen-custom-maker" class="hidden w-full bg-white rounded-3xl p-5 md:p-7 shadow-xl border-4 border-emerald-300 flex flex-col gap-4 max-w-2xl max-h-[90vh] overflow-y-auto animate-pop-in">
       <div class="flex justify-between items-center border-b pb-3 border-emerald-100">
         <h3 class="text-lg font-bold text-emerald-700 flex items-center gap-2">
           <i class="fas fa-cog"></i>
-          <span>⚙️ ほごしゃ向け設定・問題づくり</span>
+          <span>ほごしゃ用 設定と問題づくり</span>
         </h3>
         <button id="btn-custom-back" class="text-slate-500 hover:text-slate-700 font-bold text-sm bg-slate-100 px-3 py-1 rounded-full">
-          <i class="fas fa-arrow-left"></i> もどる
+          <i class="fas fa-arrow-left"></i> とじる
         </button>
       </div>
 
       <!-- 問題数の選択設定 -->
-      <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 flex flex-col gap-2">
+      <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 flex flex-col gap-2 shadow-sm">
         <span class="text-xs font-bold text-amber-800">📋 クイズの問題数</span>
         <div class="flex bg-white rounded-full p-1 border border-amber-300">
           <button id="btn-count-5" class="flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 bg-amber-500 text-white shadow-sm">
-            5もん (さくっと)
+            5もん
           </button>
           <button id="btn-count-10" class="flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700">
-            10もん (じっくり)
+            10もん
           </button>
         </div>
       </div>
 
+      <!-- 📦 エクスポート / インポート機能 -->
+      <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200 flex flex-col gap-3 shadow-sm">
+        <span class="text-xs font-bold text-sky-800">📱 ほかの端末への引継ぎ（バックアップ）</span>
+        <div class="flex gap-2">
+          <button id="btn-export-data" class="flex-1 py-2.5 bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+            <i class="fas fa-file-export"></i>
+            クイズを書き出す
+          </button>
+          <button id="btn-import-trigger" class="flex-1 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+            <i class="fas fa-file-import"></i>
+            クイズを読み込む
+          </button>
+        </div>
+        <!-- 隠しファイルインプット -->
+        <input type="file" id="input-import-file" accept=".json" class="hidden">
+        <p class="text-[9px] text-sky-700 leading-tight">※書き出したファイルをメール等で別の端末に送り、「読み込む」で選ぶとクイズがコピーされます。</p>
+      </div>
+
       <!-- クイズ作成エリア -->
       <div class="border-t border-slate-100 pt-3">
-        <h4 class="text-sm font-bold text-emerald-700 mb-2">📸 オリジナルクイズの作成 (<span id="custom-total-header">5</span>問)</h4>
+        <h4 class="text-sm font-bold text-emerald-700 mb-2">📸 クイズをなおす・つくる (<span id="custom-total-header">5</span>問)</h4>
         
         <div class="flex justify-between items-center bg-emerald-50 p-2 rounded-xl text-xs text-emerald-800 mb-3">
           <span>作成中の問題: <strong id="custom-page-num" class="text-sm">1 / 5</strong></span>
@@ -135,7 +151,7 @@
 
         <div class="space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">① もんだい文 (「〜はどちらですか？」)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">① もんだい文</label>
             <input type="text" id="input-q-text" class="w-full border-2 border-slate-200 focus:border-emerald-400 outline-none rounded-xl p-2.5 text-xs" placeholder="例: ライオンさんは どちらですか？">
           </div>
 
@@ -143,9 +159,9 @@
             <!-- 選択肢 A (左) -->
             <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200 flex flex-col items-center text-center">
               <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-1.5">ひだりのカード (A)</span>
-              <input type="text" id="input-a-name" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs mb-1.5 text-center" placeholder="なまえ (例: ライオン)">
+              <input type="text" id="input-a-name" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs mb-1.5 text-center" placeholder="なまえ">
               
-              <div class="w-full h-20 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden mb-1.5 relative border border-slate-300">
+              <div class="w-full h-24 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden mb-1.5 relative border border-slate-300">
                 <img id="custom-prev-a" class="object-contain w-full h-full hidden" src="" alt="A">
                 <span id="custom-prev-a-placeholder" class="text-2xl">📸</span>
               </div>
@@ -154,17 +170,17 @@
               <input type="file" id="file-a-camera" accept="image/*" capture="environment" class="hidden">
 
               <div class="flex flex-col gap-1 w-full">
-                <button onclick="document.getElementById('file-a-library').click()" class="text-[9px] bg-sky-500 hover:bg-sky-600 text-white py-1 rounded font-bold">写真からえらぶ</button>
-                <button onclick="document.getElementById('file-a-camera').click()" class="text-[9px] bg-teal-500 hover:bg-teal-600 text-white py-1 rounded font-bold">カメラでとる</button>
+                <button onclick="document.getElementById('file-a-library').click()" class="text-[9px] bg-sky-500 hover:bg-sky-600 text-white py-1.5 rounded font-bold">アルバムから選ぶ</button>
+                <button onclick="document.getElementById('file-a-camera').click()" class="text-[9px] bg-teal-500 hover:bg-teal-600 text-white py-1.5 rounded font-bold">カメラで撮る</button>
               </div>
             </div>
 
             <!-- 選択肢 B (右) -->
             <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200 flex flex-col items-center text-center">
               <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-1.5">みぎのカード (B)</span>
-              <input type="text" id="input-b-name" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs mb-1.5 text-center" placeholder="なまえ (例: とら)">
+              <input type="text" id="input-b-name" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs mb-1.5 text-center" placeholder="なまえ">
               
-              <div class="w-full h-20 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden mb-1.5 relative border border-slate-300">
+              <div class="w-full h-24 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden mb-1.5 relative border border-slate-300">
                 <img id="custom-prev-b" class="object-contain w-full h-full hidden" src="" alt="B">
                 <span id="custom-prev-b-placeholder" class="text-2xl">📸</span>
               </div>
@@ -173,8 +189,8 @@
               <input type="file" id="file-b-camera" accept="image/*" capture="environment" class="hidden">
 
               <div class="flex flex-col gap-1 w-full">
-                <button onclick="document.getElementById('file-b-library').click()" class="text-[9px] bg-sky-500 hover:bg-sky-600 text-white py-1 rounded font-bold">写真からえらぶ</button>
-                <button onclick="document.getElementById('file-b-camera').click()" class="text-[9px] bg-teal-500 hover:bg-teal-600 text-white py-1 rounded font-bold">カメラでとる</button>
+                <button onclick="document.getElementById('file-b-library').click()" class="text-[9px] bg-sky-500 hover:bg-sky-600 text-white py-1.5 rounded font-bold">アルバムから選ぶ</button>
+                <button onclick="document.getElementById('file-b-camera').click()" class="text-[9px] bg-teal-500 hover:bg-teal-600 text-white py-1.5 rounded font-bold">カメラで撮る</button>
               </div>
             </div>
           </div>
@@ -184,11 +200,11 @@
             <div class="flex gap-4">
               <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
                 <input type="radio" name="correct-pos" value="A" checked class="text-emerald-500 focus:ring-emerald-500">
-                ひだりのカード (A)
+                ひだり (A)
               </label>
               <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
                 <input type="radio" name="correct-pos" value="B" class="text-emerald-500 focus:ring-emerald-500">
-                みぎのカード (B)
+                みぎ (B)
               </label>
             </div>
           </div>
@@ -201,17 +217,16 @@
         </button>
         <button id="btn-custom-play" class="flex-1 py-3 bg-emerald-500 text-white font-bold text-sm rounded-xl shadow-md hover:bg-emerald-600 transition flex items-center justify-center gap-2">
           <i class="fas fa-play"></i>
-          <span>これで保存してあそぶ！ ※この端末のみ有効です。</span>
+          <span>これで保存してスタート！</span>
         </button>
       </div>
     </div>
 
     <!-- 3. ゲームプレイ画面 -->
     <div id="screen-game" class="hidden w-full flex flex-col items-center gap-4 animate-pop-in">
-      <!-- 読み上げ・音声ボタン -->
       <div class="w-full bg-white rounded-2xl p-4 shadow-md border-2 border-amber-200 flex flex-col items-center gap-3">
         <div class="flex justify-between items-center w-full">
-          <span id="game-mode-tag" class="text-[10px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">じぶんでつくる</span>
+          <span class="text-[10px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-600">プレイ中</span>
           <button id="btn-quit" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition">
             <i class="fas fa-times"></i> やめる
           </button>
@@ -220,29 +235,26 @@
           <i class="fas fa-volume-up text-lg animate-pulse"></i>
           <span>もういちど、おとをきく</span>
         </button>
-        <p id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 text-center min-h-[40px] px-2">
-          読み込み中...
+        <p id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 text-center min-h-[40px] px-2 leading-tight">
+          よみこみちゅう...
         </p>
       </div>
 
-      <!-- 画像選択エリア (2枚のカード) -->
       <div class="w-full grid grid-cols-2 gap-4 md:gap-6 mt-2">
-        <!-- 選択肢 A -->
-        <button id="choice-a" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 hover:border-amber-400 active:scale-95 transition-all flex flex-col items-center gap-3 aspect-square justify-center relative group">
+        <button id="choice-a" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 hover:border-amber-400 flex flex-col items-center gap-3 aspect-square justify-center relative group">
           <div class="w-full h-full max-h-[180px] flex items-center justify-center rounded-2xl overflow-hidden bg-amber-50/50">
             <img id="img-a" src="" alt="選択肢A" class="object-contain w-full h-full hidden" onerror="this.classList.add('hidden'); document.getElementById('emoji-a').classList.remove('hidden');">
             <span id="emoji-a" class="text-6xl md:text-8xl">❓</span>
           </div>
-          <span id="label-a" class="text-lg md:text-xl font-bold text-slate-700">お名前A</span>
+          <span id="label-a" class="text-lg md:text-xl font-bold text-slate-700">A</span>
         </button>
 
-        <!-- 選択肢 B -->
-        <button id="choice-b" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 hover:border-amber-400 active:scale-95 transition-all flex flex-col items-center gap-3 aspect-square justify-center relative group">
+        <button id="choice-b" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 hover:border-amber-400 flex flex-col items-center gap-3 aspect-square justify-center relative group">
           <div class="w-full h-full max-h-[180px] flex items-center justify-center rounded-2xl overflow-hidden bg-amber-50/50">
             <img id="img-b" src="" alt="選択肢B" class="object-contain w-full h-full hidden" onerror="this.classList.add('hidden'); document.getElementById('emoji-b').classList.remove('hidden');">
             <span id="emoji-b" class="text-6xl md:text-8xl">❓</span>
           </div>
-          <span id="label-b" class="text-lg md:text-xl font-bold text-slate-700">お名前B</span>
+          <span id="label-b" class="text-lg md:text-xl font-bold text-slate-700">B</span>
         </button>
       </div>
     </div>
@@ -268,24 +280,17 @@
           <span>✨</span><span>🌟</span><span>✨</span>
         </div>
       </div>
-
       <div>
         <h2 class="text-3xl font-bold text-amber-800 mb-1">おしまい！</h2>
         <p class="text-amber-600 text-lg font-bold">さいごまで よくがんばったね！</p>
       </div>
-
-      <!-- スコアボード -->
       <div class="bg-white rounded-3xl p-6 shadow-xl border-4 border-amber-300 max-w-md w-full">
         <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">せいかいした かず</p>
         <div class="text-6xl md:text-7xl font-bold text-orange-500 my-2">
           <span id="result-score">0</span> <span class="text-3xl text-slate-700">/ <span class="result-total-num">5</span> 問</span>
         </div>
-        <p id="result-evaluation" class="text-lg text-slate-700 font-bold mt-2">
-          すごい！ぜんぶせいかいだ！
-        </p>
+        <p id="result-evaluation" class="text-lg text-slate-700 font-bold mt-2"></p>
       </div>
-
-      <!-- もういちどボタン -->
       <button id="btn-restart" class="bubble-btn px-10 py-5 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-bold text-2xl rounded-full shadow-[0_8px_0_#059669] hover:shadow-[0_4px_0_#059669] hover:translate-y-1 active:translate-y-2 border-2 border-white transition-all duration-150 flex items-center gap-3">
         <i class="fas fa-rotate-left"></i>
         <span>もう一回あそぶ！</span>
@@ -294,11 +299,11 @@
 
   </main>
 
-  <footer class="w-full text-center text-xs text-amber-600/60 py-2">
-    © こどもクイズあぷり - 100%かんたん自動セーブ　by仲田英二
+  <footer class="w-full text-center text-[10px] text-amber-600/60 py-2">
+    © こどもクイズあぷり - エクスポート＆インポート機能対応
   </footer>
 
-  <!-- エラーメッセージ用モーダル -->
+  <!-- エラーモーダル -->
   <div id="error-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
     <div class="bg-white p-6 rounded-2xl max-w-sm mx-4 text-center border-4 border-rose-300 shadow-2xl">
       <span class="text-5xl">⚠️</span>
@@ -316,9 +321,9 @@
     let currentQuestionIdx = 0;
     let score = 0;
     let audioCtx = null;
-    let questionCountSetting = 5; // 初期問題数は5問
+    let questionCountSetting = 5;
 
-    // 初期化用の基本クイズデータ（自分で作る前のデフォルト）
+    // 初期化プリセット
     const DEFAULT_PRESETS = [
       { text: "りんごは どちらですか？", voiceText: "りんごは どちらですか？", choiceA: { name: "りんご", emoji: "🍎" }, choiceB: { name: "みかん", emoji: "🍊" }, answer: "A" },
       { text: "ねこちゃんは どちらですか？", voiceText: "ねこちゃんは どちらですか？", choiceA: { name: "いぬ", emoji: "🐶" }, choiceB: { name: "ねこ", emoji: "🐱" }, answer: "B" },
@@ -332,43 +337,94 @@
       { text: "いちごは どちらですか？", voiceText: "いちごは どちらですか？", choiceA: { name: "いちご", emoji: "🍓" }, choiceB: { name: "ぶどう", emoji: "🍇" }, answer: "A" }
     ];
 
-    // ユーザー作成用クイズ(10問分)。最初は基本プリセットをデフォルトコピーして設定
     let customQuestions = [];
     let currentCustomEditIdx = 0;
 
     // ----------------------------------------------------
-    // ローカルストレージ(セーブ＆ロード)
+    // ローカルストレージ
     // ----------------------------------------------------
-    const SAVE_KEY_OFFLINE = "kodomo_quiz_pure_local_v2";
+    const STORAGE_KEY = "kodomo_quiz_app_full_data";
 
-    function saveQuestions() {
+    function saveToLocal() {
       try {
-        localStorage.setItem(SAVE_KEY_OFFLINE, JSON.stringify(customQuestions));
-        localStorage.setItem("kodomo_quiz_count", questionCountSetting);
+        const payload = {
+          questions: customQuestions,
+          count: questionCountSetting
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (err) {
         console.warn("セーブ失敗:", err);
       }
     }
 
-    function loadQuestions() {
+    function loadFromLocal() {
       try {
-        const savedData = localStorage.getItem(SAVE_KEY_OFFLINE);
-        const savedCount = localStorage.getItem("kodomo_quiz_count");
-        
-        if (savedCount) {
-          questionCountSetting = parseInt(savedCount, 10);
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          customQuestions = parsed.questions;
+          questionCountSetting = parsed.count || 5;
+          return true;
         }
+      } catch (err) { console.error(err); }
+      customQuestions = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
+      questionCountSetting = 5;
+      return false;
+    }
 
-        if (savedData) {
-          customQuestions = JSON.parse(savedData);
-        } else {
-          // 保存データがない初回起動時は、デフォルトプリセットを読み込み
-          customQuestions = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
+    // ----------------------------------------------------
+    // 📦 エクスポート / インポート処理
+    // ----------------------------------------------------
+    function exportQuizData() {
+      const payload = {
+        title: "どっちかな？クイズデータ",
+        date: new Date().toISOString(),
+        questions: customQuestions,
+        count: questionCountSetting
+      };
+
+      const jsonStr = JSON.stringify(payload);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `kodomo_quiz_data_${new Date().toLocaleDateString()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      alert("クイズデータをファイルとして書き出しました！別の端末に送って読み込ませてね。");
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported.questions && Array.isArray(imported.questions)) {
+            if (confirm("今のクイズを消して、読み込んだクイズに変更してもいいですか？")) {
+              customQuestions = imported.questions;
+              questionCountSetting = imported.count || 5;
+              saveToLocal();
+              updateQuestionCountUI();
+              loadCustomForm(0);
+              alert("クイズの読み込みが成功しました！");
+            }
+          } else {
+            throw new Error("Invalid format");
+          }
+        } catch (err) {
+          alert("読み込みに失敗しました。ただしいクイズファイルを選んでね！");
         }
-      } catch (err) {
-        console.error("ロード失敗:", err);
-        customQuestions = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
-      }
+        // インプットリセット
+        event.target.value = "";
+      };
+      reader.readAsText(file);
     }
 
     // ----------------------------------------------------
@@ -429,7 +485,7 @@
     }
 
     // ----------------------------------------------------
-    // DOM要素の定義
+    // DOM
     // ----------------------------------------------------
     const screenStart = document.getElementById("screen-start");
     const screenCustomMaker = document.getElementById("screen-custom-maker");
@@ -444,7 +500,6 @@
     const btnSoundTest = document.getElementById("btn-sound-test");
     const btnStartGame = document.getElementById("btn-start-game");
 
-    // 設定・ビルダーDOM
     const btnCustomBack = document.getElementById("btn-custom-back");
     const customPageNum = document.getElementById("custom-page-num");
     const customTotalHeader = document.getElementById("custom-total-header");
@@ -456,10 +511,13 @@
     const btnCount5 = document.getElementById("btn-count-5");
     const btnCount10 = document.getElementById("btn-count-10");
 
+    const btnExportData = document.getElementById("btn-export-data");
+    const btnImportTrigger = document.getElementById("btn-import-trigger");
+    const inputImportFile = document.getElementById("input-import-file");
+
     const inputQText = document.getElementById("input-q-text");
     const inputAName = document.getElementById("input-a-name");
     const inputBName = document.getElementById("input-b-name");
-
     const customPrevA = document.getElementById("custom-prev-a");
     const customPrevB = document.getElementById("custom-prev-b");
     const customPrevAPlaceholder = document.getElementById("custom-prev-a-placeholder");
@@ -470,12 +528,9 @@
     const fileBLibrary = document.getElementById("file-b-library");
     const fileBCamera = document.getElementById("file-b-camera");
 
-    // プレイ中DOM
-    const gameModeTag = document.getElementById("game-mode-tag");
     const btnQuit = document.getElementById("btn-quit");
     const btnReplayVoice = document.getElementById("btn-replay-voice");
     const questionText = document.getElementById("question-text");
-
     const choiceA = document.getElementById("choice-a");
     const choiceB = document.getElementById("choice-b");
     const imgA = document.getElementById("img-a");
@@ -485,29 +540,27 @@
     const labelA = document.getElementById("label-a");
     const labelB = document.getElementById("label-b");
 
-    // まるばつオーバーレイ
     const overlayJudgment = document.getElementById("overlay-judgment");
     const judgmentIcon = document.getElementById("judgment-icon");
     const judgmentTitle = document.getElementById("judgment-title");
     const judgmentComment = document.getElementById("judgment-comment");
     const btnNext = document.getElementById("btn-next");
 
-    // 結果
     const resultScore = document.getElementById("result-score");
     const resultEvaluation = document.getElementById("result-evaluation");
     const resultTrophy = document.getElementById("result-trophy");
     const btnRestart = document.getElementById("btn-restart");
 
     // ----------------------------------------------------
-    // 🎨 問題数えらびの連動スイッチ
+    // UI操作ロジック
     // ----------------------------------------------------
     function updateQuestionCountUI() {
       if (questionCountSetting === 5) {
         btnCount5.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 bg-amber-500 text-white shadow-sm";
-        btnCount10.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700";
+        btnCount10.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700 hover:bg-white/50";
       } else {
         btnCount10.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 bg-amber-500 text-white shadow-sm";
-        btnCount5.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700";
+        btnCount5.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700 hover:bg-white/50";
       }
       customTotalHeader.textContent = questionCountSetting;
     }
@@ -515,39 +568,33 @@
     btnCount5.addEventListener("click", () => {
       questionCountSetting = 5;
       updateQuestionCountUI();
-      saveQuestions();
+      saveToLocal();
       loadCustomForm(0);
     });
 
     btnCount10.addEventListener("click", () => {
       questionCountSetting = 10;
       updateQuestionCountUI();
-      saveQuestions();
+      saveToLocal();
       loadCustomForm(0);
     });
 
     // ----------------------------------------------------
-    // 画像圧縮と Base64 変換
+    // 画像圧縮と処理
     // ----------------------------------------------------
     function handleImageSelection(fileInput, imgElement, placeholderElement, targetChoiceKey) {
       const file = fileInput.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
-        const rawData = e.target.result;
-        compressImage(rawData, 300, 300, (compressedBase64) => {
+        compressImage(e.target.result, 300, 300, (compressedBase64) => {
           imgElement.src = compressedBase64;
           imgElement.classList.remove("hidden");
           placeholderElement.classList.add("hidden");
-
           const q = customQuestions[currentCustomEditIdx];
-          if (targetChoiceKey === "A") {
-            q.choiceA.imageSrc = compressedBase64;
-          } else {
-            q.choiceB.imageSrc = compressedBase64;
-          }
-          saveQuestions();
+          if (targetChoiceKey === "A") q.choiceA.imageSrc = compressedBase64;
+          else q.choiceB.imageSrc = compressedBase64;
+          saveToLocal();
         });
       };
       reader.readAsDataURL(file);
@@ -558,28 +605,13 @@
       img.src = base64Str;
       img.onload = function() {
         const canvas = document.createElement("canvas");
-        let width = img.width;
-        let height = img.height;
-
-        if (width > height) {
-          if (width > maxWidth) {
-            height *= maxWidth / width;
-            width = maxWidth;
-          }
-        } else {
-          if (height > maxHeight) {
-            width *= maxHeight / height;
-            height = maxHeight;
-          }
-        }
-
-        canvas.width = width;
-        canvas.height = height;
+        let width = img.width; let height = img.height;
+        if (width > height) { if (width > maxWidth) { height *= maxWidth / width; width = maxWidth; } }
+        else { if (height > maxHeight) { width *= maxHeight / height; height = maxHeight; } }
+        canvas.width = width; canvas.height = height;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
-
-        const compressed = canvas.toDataURL("image/jpeg", 0.6);
-        callback(compressed);
+        callback(canvas.toDataURL("image/jpeg", 0.65));
       };
     }
 
@@ -589,22 +621,21 @@
     fileBCamera.addEventListener("change", () => handleImageSelection(fileBCamera, customPrevB, customPrevBPlaceholder, "B"));
 
     // ----------------------------------------------------
-    // 🚀 スタート・アクション
+    // イベント連携
     // ----------------------------------------------------
     window.addEventListener("load", () => {
-      loadQuestions();
+      loadFromLocal();
       updateQuestionCountUI();
     });
 
     btnSoundTest.addEventListener("click", () => {
       activateAudio();
       playCorrectSound();
-      fallbackWebSpeech("おとが出ました！じゅんびかんりょう！");
+      fallbackWebSpeech("おとが出ました！準備オッケー！");
     });
 
     btnStartGame.addEventListener("click", () => {
       activateAudio();
-      // すぐに前回の(保存してある)クイズをスタート！
       selectedQuestions = customQuestions.slice(0, questionCountSetting);
       startQuizSession();
     });
@@ -614,112 +645,67 @@
       loadCustomForm(0);
     });
 
-    btnCustomBack.addEventListener("click", () => {
-      showScreen(screenStart);
-    });
-
-    btnQuit.addEventListener("click", () => {
-      stopVoice();
-      showScreen(screenStart);
-    });
-
-    btnRestart.addEventListener("click", () => {
-      activateAudio();
-      selectedQuestions = customQuestions.slice(0, questionCountSetting);
-      startQuizSession();
-    });
-
+    btnCustomBack.addEventListener("click", () => showScreen(screenStart));
+    btnQuit.addEventListener("click", () => { stopVoice(); showScreen(screenStart); });
+    btnRestart.addEventListener("click", () => { activateAudio(); startQuizSession(); });
     btnCustomPrev.addEventListener("click", () => saveAndGoToCustomForm(currentCustomEditIdx - 1));
     btnCustomNextItem.addEventListener("click", () => saveAndGoToCustomForm(currentCustomEditIdx + 1));
+    btnExportData.addEventListener("click", exportQuizData);
+    btnImportTrigger.addEventListener("click", () => inputImportFile.click());
+    inputImportFile.addEventListener("change", handleImportFile);
     
     btnCustomClear.addEventListener("click", () => {
       if (confirm("作った問題をすべて消してリセットします。よろしいですか？")) {
         customQuestions = JSON.parse(JSON.stringify(DEFAULT_PRESETS));
-        saveQuestions();
+        saveToLocal();
         loadCustomForm(0);
       }
     });
 
     btnCustomPlay.addEventListener("click", () => {
       saveCurrentCustomForm();
-      
-      // 作成されたクイズに不備（タイトル、選択肢名なし）がないかチェック
       let hasIncomplete = false;
       for (let i = 0; i < questionCountSetting; i++) {
         const q = customQuestions[i];
-        if (!q.text || !q.choiceA.name || !q.choiceB.name) {
-          hasIncomplete = true;
-          break;
-        }
+        if (!q.text || !q.choiceA.name || !q.choiceB.name) { hasIncomplete = true; break; }
       }
-
-      if (hasIncomplete) {
-        showError(`まだ入力していないところがあるよ！${questionCountSetting}問目まで入力してからスタートしてね。`);
-        return;
-      }
-
+      if (hasIncomplete) { showError(`まだ入力していないところがあるよ！${questionCountSetting}問目まで入力してからスタートしてね。`); return; }
       selectedQuestions = customQuestions.slice(0, questionCountSetting);
       startQuizSession();
     });
 
     // ----------------------------------------------------
-    // ⚙️ カスタムメーカーフォーム処理
+    // 設定フォーム処理
     // ----------------------------------------------------
     function loadCustomForm(index) {
       if (index < 0 || index >= questionCountSetting) return;
       currentCustomEditIdx = index;
-
       customPageNum.textContent = `${index + 1} / ${questionCountSetting}`;
-
       btnCustomPrev.disabled = index === 0;
       btnCustomNextItem.disabled = index === (questionCountSetting - 1);
-
       const q = customQuestions[index];
       inputQText.value = q.text || "";
       inputAName.value = q.choiceA.name || "";
       inputBName.value = q.choiceB.name || "";
-
-      if (q.choiceA.imageSrc) {
-        customPrevA.src = q.choiceA.imageSrc;
-        customPrevA.classList.remove("hidden");
-        customPrevAPlaceholder.classList.add("hidden");
-      } else {
-        customPrevA.classList.add("hidden");
-        customPrevAPlaceholder.classList.remove("hidden");
-      }
-
-      if (q.choiceB.imageSrc) {
-        customPrevB.src = q.choiceB.imageSrc;
-        customPrevB.classList.remove("hidden");
-        customPrevBPlaceholder.classList.add("hidden");
-      } else {
-        customPrevB.classList.add("hidden");
-        customPrevBPlaceholder.classList.remove("hidden");
-      }
-
+      if (q.choiceA.imageSrc) { customPrevA.src = q.choiceA.imageSrc; customPrevA.classList.remove("hidden"); customPrevAPlaceholder.classList.add("hidden"); }
+      else { customPrevA.classList.add("hidden"); customPrevAPlaceholder.classList.remove("hidden"); }
+      if (q.choiceB.imageSrc) { customPrevB.src = q.choiceB.imageSrc; customPrevB.classList.remove("hidden"); customPrevBPlaceholder.classList.add("hidden"); }
+      else { customPrevB.classList.add("hidden"); customPrevBPlaceholder.classList.remove("hidden"); }
       const radios = document.getElementsByName("correct-pos");
-      radios.forEach(radio => {
-        radio.checked = radio.value === q.answer;
-      });
+      radios.forEach(radio => { radio.checked = radio.value === q.answer; });
     }
 
     function saveCurrentCustomForm() {
       const index = currentCustomEditIdx;
-      const text = inputQText.value.trim();
-      const aName = inputAName.value.trim();
-      const bName = inputBName.value.trim();
-
       const radios = document.getElementsByName("correct-pos");
       let selectedPos = "A";
       radios.forEach(r => { if (r.checked) selectedPos = r.value; });
-
-      customQuestions[index].text = text;
-      customQuestions[index].voiceText = text;
+      customQuestions[index].text = inputQText.value.trim();
+      customQuestions[index].voiceText = inputQText.value.trim();
       customQuestions[index].answer = selectedPos;
-      customQuestions[index].choiceA.name = aName;
-      customQuestions[index].choiceB.name = bName;
-
-      saveQuestions();
+      customQuestions[index].choiceA.name = inputAName.value.trim();
+      customQuestions[index].choiceB.name = inputBName.value.trim();
+      saveToLocal();
     }
 
     function saveAndGoToCustomForm(targetIndex) {
@@ -728,19 +714,13 @@
     }
 
     // ----------------------------------------------------
-    // 🔄 画面切り替えユーティリティ
+    // メインシステム
     // ----------------------------------------------------
     function showScreen(targetScreen) {
-      [screenStart, screenCustomMaker, screenGame, screenResult].forEach(scr => {
-        scr.classList.add("hidden");
-      });
+      [screenStart, screenCustomMaker, screenGame, screenResult].forEach(scr => scr.classList.add("hidden"));
       targetScreen.classList.remove("hidden");
-
-      if (targetScreen === screenGame) {
-        progressContainer.classList.remove("hidden");
-      } else {
-        progressContainer.classList.add("hidden");
-      }
+      if (targetScreen === screenGame) progressContainer.classList.remove("hidden");
+      else progressContainer.classList.add("hidden");
     }
 
     function showError(msg) {
@@ -748,180 +728,87 @@
       document.getElementById("error-modal").classList.remove("hidden");
     }
 
-    // ----------------------------------------------------
-    // セッションプレイ共通制御
-    // ----------------------------------------------------
     function startQuizSession() {
-      currentQuestionIdx = 0;
-      score = 0;
-
-      // リザルト画面の問題数表示を更新
-      document.querySelectorAll(".result-total-num").forEach(el => {
-        el.textContent = questionCountSetting;
-      });
-
-      gameModeTag.textContent = "📸 しゃしんクイズ";
-      gameModeTag.className = "text-[10px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-600";
-
+      currentQuestionIdx = 0; score = 0;
+      document.querySelectorAll(".result-total-num").forEach(el => el.textContent = questionCountSetting);
       showScreen(screenGame);
       loadQuestion();
     }
 
     async function loadQuestion() {
       const q = selectedQuestions[currentQuestionIdx];
-
       progressText.textContent = `${currentQuestionIdx + 1} / ${questionCountSetting}`;
       progressBar.style.width = `${(currentQuestionIdx + 1) * (100 / questionCountSetting)}%`;
-
-      questionText.textContent = "よみこみちゅう...";
+      questionText.textContent = "...";
       labelA.textContent = q.choiceA.name || "A";
       labelB.textContent = q.choiceB.name || "B";
       
-      // Aの画像 or 絵文字
-      if (q.choiceA.imageSrc) {
-        imgA.src = q.choiceA.imageSrc;
-        imgA.classList.remove("hidden");
-        emojiA.classList.add("hidden");
-      } else {
-        emojiA.textContent = q.choiceA.emoji || "📸";
-        emojiA.classList.remove("hidden");
-        imgA.classList.add("hidden");
-      }
-
-      // Bの画像 or 絵文字
-      if (q.choiceB.imageSrc) {
-        imgB.src = q.choiceB.imageSrc;
-        imgB.classList.remove("hidden");
-        emojiB.classList.add("hidden");
-      } else {
-        emojiB.textContent = q.choiceB.emoji || "📸";
-        emojiB.classList.remove("hidden");
-        imgB.classList.add("hidden");
-      }
+      if (q.choiceA.imageSrc) { imgA.src = q.choiceA.imageSrc; imgA.classList.remove("hidden"); emojiA.classList.add("hidden"); }
+      else { emojiA.textContent = q.choiceA.emoji || "📸"; emojiA.classList.remove("hidden"); imgA.classList.add("hidden"); }
+      if (q.choiceB.imageSrc) { imgB.src = q.choiceB.imageSrc; imgB.classList.remove("hidden"); emojiB.classList.add("hidden"); }
+      else { emojiB.textContent = q.choiceB.emoji || "📸"; emojiB.classList.remove("hidden"); imgB.classList.add("hidden"); }
 
       choiceA.className = choiceA.className.replace(/border-(emerald|rose|amber)-500/, "border-slate-200");
       choiceB.className = choiceB.className.replace(/border-(emerald|rose|amber)-500/, "border-slate-200");
-      choiceA.disabled = false;
-      choiceB.disabled = false;
-
+      choiceA.disabled = false; choiceB.disabled = false;
       speakCurrentQuestion();
-
       questionText.textContent = q.text;
     }
 
-    // ----------------------------------------------------
-    // デバイス内蔵音声による読み上げ（Web Speech API）
-    // ----------------------------------------------------
     function speakCurrentQuestion() {
       const q = selectedQuestions[currentQuestionIdx];
-      const text = `${q.voiceText}`;
-
-      stopVoice();
-      activateAudio();
-
-      fallbackWebSpeech(text);
-    }
-
-    function stopVoice() {
+      stopVoice(); activateAudio();
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    }
-
-    function fallbackWebSpeech(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'ja-JP';
-        utterance.rate = 1.0;
-        utterance.pitch = 1.25;
-        
+        const utterance = new SpeechSynthesisUtterance(q.voiceText);
+        utterance.lang = 'ja-JP'; utterance.rate = 1.0; utterance.pitch = 1.25;
         window.speechSynthesis.speak(utterance);
       }
     }
 
-    // ----------------------------------------------------
-    // 判定
-    // ----------------------------------------------------
+    function stopVoice() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
     function selectAnswer(choiceLetter) {
       const q = selectedQuestions[currentQuestionIdx];
-      
-      choiceA.disabled = true;
-      choiceB.disabled = true;
-      stopVoice();
-
+      choiceA.disabled = true; choiceB.disabled = true; stopVoice();
       const isCorrect = choiceLetter === q.answer;
-
-      if (choiceLetter === "A") {
-        choiceA.classList.add("border-amber-500");
-      } else {
-        choiceB.classList.add("border-amber-500");
-      }
-
+      if (choiceLetter === "A") choiceA.classList.add("border-amber-500");
+      else choiceB.classList.add("border-amber-500");
       setTimeout(() => {
         if (isCorrect) {
-          score++;
-          playCorrectSound();
-          judgmentIcon.textContent = "⭕";
-          judgmentTitle.textContent = "せいかい！";
+          score++; playCorrectSound();
+          judgmentIcon.textContent = "⭕"; judgmentTitle.textContent = "せいかい！";
           judgmentTitle.className = "text-4xl font-bold mb-2 text-emerald-500";
           judgmentComment.textContent = "すごい！大あたり〜！🎉";
         } else {
           playIncorrectSound();
-          judgmentIcon.textContent = "❌";
-          judgmentTitle.textContent = "おしい！";
+          judgmentIcon.textContent = "❌"; judgmentTitle.textContent = "おしい！";
           judgmentTitle.className = "text-4xl font-bold mb-2 text-rose-500";
-          
-          const correctAnswerName = q.answer === "A" ? q.choiceA.name : q.choiceB.name;
-          judgmentComment.textContent = `ただしいのは 「${correctAnswerName}」 だったよ！`;
+          judgmentComment.textContent = `正解は 「${q.answer === "A" ? q.choiceA.name : q.choiceB.name}」 だよ！`;
         }
-        
         overlayJudgment.classList.remove("hidden");
-        overlayJudgment.classList.add("flex");
       }, 300);
     }
 
     btnNext.addEventListener("click", () => {
       overlayJudgment.classList.add("hidden");
-      overlayJudgment.classList.remove("flex");
-
       currentQuestionIdx++;
-      if (currentQuestionIdx < questionCountSetting) {
-        loadQuestion();
-      } else {
-        showResult();
-      }
+      if (currentQuestionIdx < questionCountSetting) loadQuestion();
+      else showResult();
     });
 
-    // ----------------------------------------------------
-    // リザルト画面
-    // ----------------------------------------------------
     function showResult() {
       showScreen(screenResult);
       resultScore.textContent = score;
-
-      const fullScore = questionCountSetting;
-      const percent = score / fullScore;
-
-      if (percent === 1.0) {
-        resultTrophy.textContent = "👑";
-        resultEvaluation.textContent = "かんぺき！きみはクイズはかせだね！🎓🌟";
-      } else if (percent >= 0.8) {
-        resultTrophy.textContent = "🏆";
-        resultEvaluation.textContent = "すごすぎる！たくさんの大せいかい、おめでとう！🌈✨";
-      } else if (percent >= 0.5) {
-        resultTrophy.textContent = "🏅";
-        resultEvaluation.textContent = "がんばったね！もういちどやれば、もっとせいかいできるよ！🎵";
-      } else {
-        resultTrophy.textContent = "🎈";
-        resultEvaluation.textContent = "いっしょにあそべてうれしかったよ！つぎはもっとがんばろう！😊";
-      }
+      const percent = score / questionCountSetting;
+      if (percent === 1.0) { resultTrophy.textContent = "👑"; resultEvaluation.textContent = "かんぺき！クイズはかせだね！🎓🌟"; }
+      else if (percent >= 0.8) { resultTrophy.textContent = "🏆"; resultEvaluation.textContent = "すごい！たくさんせいかいしたね！🌈✨"; }
+      else if (percent >= 0.5) { resultTrophy.textContent = "🏅"; resultEvaluation.textContent = "がんばったね！もっとあそぼう！🎵"; }
+      else { resultTrophy.textContent = "🎈"; resultEvaluation.textContent = "いっしょにあそべてうれしいよ！😊"; }
     }
 
     choiceA.addEventListener("click", () => selectAnswer("A"));
     choiceB.addEventListener("click", () => selectAnswer("B"));
-    btnReplayVoice.addEventListener("click", () => speakCurrentQuestion());
+    btnReplayVoice.addEventListener("click", speakCurrentQuestion);
   </script>
 </body>
 </html>
