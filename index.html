@@ -2,30 +2,56 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- iPadでの自動ズームやピンチズームを防ぐビューポート設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>どっちかな？こどもクイズ</title>
+  
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  
   <!-- Google Fonts (Kiwi Maru for cute rounded Japanese text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500;700&display=swap" rel="stylesheet">
+  
   <!-- FontAwesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
-    body {
+    /* 全体でのタッチ・ダブルタップ拡大防止とレスポンス向上 */
+    *, *::before, *::after {
+      touch-action: manipulation; /* ダブルタップ拡大の無効化と高速応答 */
+      -webkit-tap-highlight-color: transparent; /* タップ時の灰色枠を消去 */
+    }
+
+    html, body {
       font-family: 'Kiwi Maru', sans-serif;
       background-color: #FFFDEB;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none; /* 長押しメニューの無効化 */
+      overflow-x: hidden;
+      width: 100%;
+      height: 100%;
     }
+
+    /* iPadのフォーム入力時自動ズームを防ぐためフォントサイズは最小16px(text-base)以上を維持 */
+    input, select, textarea {
+      font-size: 16px !important;
+      touch-action: auto; /* 入力欄のみ通常のタッチ動作を許可 */
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* ボタンの押し心地調整 */
     .bubble-btn {
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
     }
     .bubble-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.96) translateY(2px);
     }
+
     @keyframes bounce-slow {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
@@ -33,28 +59,35 @@
     .animate-bounce-slow {
       animation: bounce-slow 2s infinite;
     }
+
     @keyframes pop-in {
-      0% { transform: scale(0); opacity: 0; }
-      80% { transform: scale(1.1); opacity: 1; }
+      0% { transform: scale(0.8); opacity: 0; }
+      80% { transform: scale(1.03); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop-in {
-      animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* スクロール領域の滑らかなスクロール（設定モーダル等） */
+    .smooth-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between p-4 overflow-x-hidden">
+<body class="min-h-screen flex flex-col items-center justify-between p-3 md:p-6 overflow-x-hidden select-none">
 
   <!-- ヘッダー -->
-  <header class="w-full max-w-2xl flex justify-between items-center py-2 px-4 bg-white/80 rounded-full shadow-sm border-2 border-amber-200 z-10">
+  <header class="w-full max-w-2xl flex justify-between items-center py-2 px-4 bg-white/90 backdrop-blur-sm rounded-full shadow-md border-2 border-amber-200 z-10 my-1">
     <div class="flex items-center gap-2">
-      <span class="text-3xl">🎉</span>
-      <h1 class="text-xl font-bold text-amber-600">どっちかな？クイズ</h1>
+      <span class="text-2xl md:text-3xl">🎉</span>
+      <h1 class="text-lg md:text-xl font-bold text-amber-600">どっちかな？クイズ</h1>
     </div>
     
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-3">
       <!-- 保護者専用：設定ボタン -->
-      <button id="btn-open-settings" class="w-10 h-10 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center text-lg transition shadow-sm border border-amber-200" title="せってい">
+      <button id="btn-open-settings" class="w-11 h-11 rounded-full bg-amber-100 active:bg-amber-200 hover:bg-amber-200 text-amber-700 flex items-center justify-center text-xl transition shadow-sm border border-amber-300" title="せってい">
         <i class="fas fa-cog"></i>
       </button>
 
@@ -68,142 +101,142 @@
   </header>
 
   <!-- メインコンテンツ -->
-  <main class="flex-1 w-full max-w-2xl flex flex-col justify-center items-center my-4 z-10">
+  <main class="flex-1 w-full max-w-2xl flex flex-col justify-center items-center my-2 z-10">
     
     <!-- 1. お子様用のスタート画面 -->
-    <div id="screen-start" class="w-full flex flex-col items-center text-center gap-8 py-8 animate-pop-in">
-      <div class="relative">
-        <span class="text-8xl animate-bounce-slow inline-block">🦁</span>
-        <span class="text-4xl absolute -top-2 -right-2">❓</span>
-        <span class="text-8xl animate-bounce-slow inline-block" style="animation-delay: 0.3s">📸</span>
+    <div id="screen-start" class="w-full flex flex-col items-center text-center gap-6 md:gap-8 py-6 animate-pop-in">
+      <div class="relative py-2">
+        <span class="text-7xl md:text-8xl animate-bounce-slow inline-block">🦁</span>
+        <span class="text-4xl absolute -top-1 -right-2">❓</span>
+        <span class="text-7xl md:text-8xl animate-bounce-slow inline-block" style="animation-delay: 0.3s">📸</span>
       </div>
       
       <div>
         <h2 class="text-3xl md:text-4xl font-bold text-amber-800 mb-2">どっちかな？クイズ</h2>
-        <p class="text-amber-600 text-lg font-bold">おとをよくきいて、えらんでね！</p>
+        <p class="text-amber-600 text-base md:text-lg font-bold">おとをよくきいて、えらんでね！</p>
       </div>
 
-      <button id="btn-start-game" class="bubble-btn px-12 py-6 bg-gradient-to-r from-orange-400 to-amber-500 text-white font-bold text-3xl rounded-full shadow-[0_10px_0_#d97706] hover:shadow-[0_5px_0_#d97706] hover:translate-y-1 active:translate-y-2 border-4 border-white transition-all duration-150 flex items-center gap-3">
+      <button id="btn-start-game" class="bubble-btn px-10 md:px-14 py-5 md:py-6 bg-gradient-to-r from-orange-400 to-amber-500 text-white font-bold text-2xl md:text-3xl rounded-full shadow-[0_8px_0_#d97706] active:shadow-[0_2px_0_#d97706] border-4 border-white transition-all flex items-center gap-3">
         <i class="fas fa-play"></i>
         <span>スタートする！</span>
       </button>
 
-      <button id="btn-sound-test" class="text-xs text-amber-700/80 bg-white/60 hover:bg-white px-4 py-2 rounded-full border border-amber-200 transition flex items-center gap-2">
-        <i class="fas fa-volume-up"></i>
+      <button id="btn-sound-test" class="text-sm text-amber-800 bg-white/80 active:bg-white px-5 py-2.5 rounded-full border border-amber-300 shadow-sm transition flex items-center gap-2 font-bold">
+        <i class="fas fa-volume-up text-amber-600"></i>
         <span>おとが出るか、ためす</span>
       </button>
     </div>
 
     <!-- 2. 【⚙️ ほごしゃ向け設定・問題づくり】 -->
-    <div id="screen-custom-maker" class="hidden w-full bg-white rounded-3xl p-5 md:p-7 shadow-xl border-4 border-emerald-300 flex flex-col gap-4 max-w-2xl max-h-[90vh] overflow-y-auto animate-pop-in">
+    <div id="screen-custom-maker" class="hidden w-full bg-white rounded-3xl p-4 md:p-6 shadow-xl border-4 border-emerald-300 flex flex-col gap-4 max-w-2xl max-h-[85vh] overflow-y-auto smooth-scroll animate-pop-in">
       <div class="flex justify-between items-center border-b pb-3 border-emerald-100">
-        <h3 class="text-lg font-bold text-emerald-700 flex items-center gap-2">
+        <h3 class="text-base md:text-lg font-bold text-emerald-700 flex items-center gap-2">
           <i class="fas fa-cog"></i>
           <span>ほごしゃ用 設定と問題づくり</span>
         </h3>
-        <button id="btn-custom-back" class="text-slate-500 hover:text-slate-700 font-bold text-sm bg-slate-100 px-3 py-1 rounded-full">
+        <button id="btn-custom-back" class="text-slate-600 active:bg-slate-200 font-bold text-sm bg-slate-100 px-4 py-2 rounded-full border border-slate-200">
           <i class="fas fa-arrow-left"></i> とじる
         </button>
       </div>
 
       <!-- 問題数の選択設定 -->
-      <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 flex flex-col gap-2 shadow-sm">
+      <div class="bg-amber-50 p-3 md:p-4 rounded-2xl border border-amber-200 flex flex-col gap-2 shadow-sm">
         <span class="text-xs font-bold text-amber-800">📋 クイズの問題数</span>
         <div class="flex bg-white rounded-full p-1 border border-amber-300">
-          <button id="btn-count-5" class="flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 bg-amber-500 text-white shadow-sm">
+          <button id="btn-count-5" class="flex-1 py-2 text-xs md:text-sm font-bold rounded-full transition-all bg-amber-500 text-white shadow-sm">
             5もん
           </button>
-          <button id="btn-count-10" class="flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700">
+          <button id="btn-count-10" class="flex-1 py-2 text-xs md:text-sm font-bold rounded-full transition-all text-amber-700">
             10もん
           </button>
         </div>
       </div>
 
       <!-- 📦 エクスポート / インポート機能 -->
-      <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200 flex flex-col gap-3 shadow-sm">
+      <div class="bg-sky-50 p-3 md:p-4 rounded-2xl border border-sky-200 flex flex-col gap-2.5 shadow-sm">
         <span class="text-xs font-bold text-sky-800">📱 ほかの端末への引継ぎ（バックアップ）</span>
         <div class="flex gap-2">
-          <button id="btn-export-data" class="flex-1 py-2.5 bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+          <button id="btn-export-data" class="flex-1 py-3 bg-sky-500 active:bg-sky-600 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
             <i class="fas fa-file-export"></i>
             クイズを書き出す
           </button>
-          <button id="btn-import-trigger" class="flex-1 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+          <button id="btn-import-trigger" class="flex-1 py-3 bg-emerald-500 active:bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
             <i class="fas fa-file-import"></i>
             クイズを読み込む
           </button>
         </div>
         <!-- 隠しファイルインプット -->
         <input type="file" id="input-import-file" accept=".json" class="hidden">
-        <p class="text-[9px] text-sky-700 leading-tight">※書き出したファイルをメール等で別の端末に送り、「読み込む」で選ぶとクイズがコピーされます。</p>
+        <p class="text-[10px] text-sky-700 leading-tight">※書き出したファイルをメール等で別の端末に送り、「読み込む」で選ぶとクイズがコピーされます。</p>
       </div>
 
       <!-- クイズ作成エリア -->
       <div class="border-t border-slate-100 pt-3">
         <h4 class="text-sm font-bold text-emerald-700 mb-2">📸 クイズをなおす・つくる (<span id="custom-total-header">5</span>問)</h4>
         
-        <div class="flex justify-between items-center bg-emerald-50 p-2 rounded-xl text-xs text-emerald-800 mb-3">
-          <span>作成中の問題: <strong id="custom-page-num" class="text-sm">1 / 5</strong></span>
-          <div class="flex gap-1">
-            <button id="btn-custom-prev" class="px-3 py-1 bg-white hover:bg-slate-100 rounded border font-bold">前へ</button>
-            <button id="btn-custom-next-item" class="px-3 py-1 bg-white hover:bg-slate-100 rounded border font-bold">次へ</button>
+        <div class="flex justify-between items-center bg-emerald-50 p-2.5 rounded-xl text-xs text-emerald-800 mb-3 border border-emerald-200">
+          <span>作成中の問題: <strong id="custom-page-num" class="text-sm md:text-base">1 / 5</strong></span>
+          <div class="flex gap-2">
+            <button id="btn-custom-prev" class="px-3.5 py-1.5 bg-white active:bg-slate-100 rounded-lg border border-slate-300 font-bold">前へ</button>
+            <button id="btn-custom-next-item" class="px-3.5 py-1.5 bg-white active:bg-slate-100 rounded-lg border border-slate-300 font-bold">次へ</button>
           </div>
         </div>
 
         <div class="space-y-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">① もんだい文</label>
-            <input type="text" id="input-q-text" class="w-full border-2 border-slate-200 focus:border-emerald-400 outline-none rounded-xl p-2.5 text-xs" placeholder="例: ライオンさんは どちらですか？">
+            <input type="text" id="input-q-text" class="w-full border-2 border-slate-300 focus:border-emerald-400 outline-none rounded-xl p-3 text-base" placeholder="例: ライオンさんは どちらですか？">
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <!-- 選択肢 A (左) -->
-            <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200 flex flex-col items-center text-center">
-              <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-1.5">ひだりのカード (A)</span>
-              <input type="text" id="input-a-name" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs mb-1.5 text-center" placeholder="なまえ">
+            <div class="bg-amber-50/60 p-3 rounded-2xl border border-amber-200 flex flex-col items-center text-center">
+              <span class="inline-block bg-amber-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">ひだりのカード (A)</span>
+              <input type="text" id="input-a-name" class="w-full border border-slate-300 rounded-lg p-2 text-base mb-2 text-center" placeholder="なまえ">
               
-              <div class="w-full h-24 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden mb-1.5 relative border border-slate-300">
+              <div class="w-full h-24 md:h-28 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 relative border border-slate-300">
                 <img id="custom-prev-a" class="object-contain w-full h-full hidden" src="" alt="A">
-                <span id="custom-prev-a-placeholder" class="text-2xl">📸</span>
+                <span id="custom-prev-a-placeholder" class="text-3xl">📸</span>
               </div>
 
               <input type="file" id="file-a-library" accept="image/*" class="hidden">
               <input type="file" id="file-a-camera" accept="image/*" capture="environment" class="hidden">
 
-              <div class="flex flex-col gap-1 w-full">
-                <button onclick="document.getElementById('file-a-library').click()" class="text-[9px] bg-sky-500 hover:bg-sky-600 text-white py-1.5 rounded font-bold">アルバムから選ぶ</button>
-                <button onclick="document.getElementById('file-a-camera').click()" class="text-[9px] bg-teal-500 hover:bg-teal-600 text-white py-1.5 rounded font-bold">カメラで撮る</button>
+              <div class="flex flex-col gap-1.5 w-full">
+                <button onclick="document.getElementById('file-a-library').click()" class="text-xs bg-sky-500 active:bg-sky-600 text-white py-2 rounded-lg font-bold shadow-sm">アルバムから選ぶ</button>
+                <button onclick="document.getElementById('file-a-camera').click()" class="text-xs bg-teal-500 active:bg-teal-600 text-white py-2 rounded-lg font-bold shadow-sm">カメラで撮る</button>
               </div>
             </div>
 
             <!-- 選択肢 B (右) -->
-            <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200 flex flex-col items-center text-center">
-              <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mb-1.5">みぎのカード (B)</span>
-              <input type="text" id="input-b-name" class="w-full border border-slate-200 rounded-lg p-1.5 text-xs mb-1.5 text-center" placeholder="なまえ">
+            <div class="bg-amber-50/60 p-3 rounded-2xl border border-amber-200 flex flex-col items-center text-center">
+              <span class="inline-block bg-amber-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">みぎのカード (B)</span>
+              <input type="text" id="input-b-name" class="w-full border border-slate-300 rounded-lg p-2 text-base mb-2 text-center" placeholder="なまえ">
               
-              <div class="w-full h-24 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden mb-1.5 relative border border-slate-300">
+              <div class="w-full h-24 md:h-28 bg-slate-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 relative border border-slate-300">
                 <img id="custom-prev-b" class="object-contain w-full h-full hidden" src="" alt="B">
-                <span id="custom-prev-b-placeholder" class="text-2xl">📸</span>
+                <span id="custom-prev-b-placeholder" class="text-3xl">📸</span>
               </div>
 
               <input type="file" id="file-b-library" accept="image/*" class="hidden">
               <input type="file" id="file-b-camera" accept="image/*" capture="environment" class="hidden">
 
-              <div class="flex flex-col gap-1 w-full">
-                <button onclick="document.getElementById('file-b-library').click()" class="text-[9px] bg-sky-500 hover:bg-sky-600 text-white py-1.5 rounded font-bold">アルバムから選ぶ</button>
-                <button onclick="document.getElementById('file-b-camera').click()" class="text-[9px] bg-teal-500 hover:bg-teal-600 text-white py-1.5 rounded font-bold">カメラで撮る</button>
+              <div class="flex flex-col gap-1.5 w-full">
+                <button onclick="document.getElementById('file-b-library').click()" class="text-xs bg-sky-500 active:bg-sky-600 text-white py-2 rounded-lg font-bold shadow-sm">アルバムから選ぶ</button>
+                <button onclick="document.getElementById('file-b-camera').click()" class="text-xs bg-teal-500 active:bg-teal-600 text-white py-2 rounded-lg font-bold shadow-sm">カメラで撮る</button>
               </div>
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-500 mb-1">せいかいのカードは どちらですか?</label>
-            <div class="flex gap-4">
-              <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input type="radio" name="correct-pos" value="A" checked class="text-emerald-500 focus:ring-emerald-500">
+          <div class="p-2 bg-slate-50 rounded-xl border border-slate-200">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">せいかいのカードは どちらですか?</label>
+            <div class="flex gap-6">
+              <label class="inline-flex items-center gap-2 text-sm font-bold cursor-pointer p-1">
+                <input type="radio" name="correct-pos" value="A" checked class="w-4 h-4 text-emerald-500 focus:ring-emerald-500">
                 ひだり (A)
               </label>
-              <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input type="radio" name="correct-pos" value="B" class="text-emerald-500 focus:ring-emerald-500">
+              <label class="inline-flex items-center gap-2 text-sm font-bold cursor-pointer p-1">
+                <input type="radio" name="correct-pos" value="B" class="w-4 h-4 text-emerald-500 focus:ring-emerald-500">
                 みぎ (B)
               </label>
             </div>
@@ -212,60 +245,61 @@
       </div>
 
       <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
-        <button id="btn-custom-clear" class="px-5 py-2.5 bg-rose-100 text-rose-800 rounded-xl font-bold text-xs hover:bg-rose-200 transition">
-          ぜんぶ消す
+        <button id="btn-custom-clear" class="px-4 py-3 bg-rose-100 text-rose-800 rounded-xl font-bold text-xs active:bg-rose-200 transition">
+          ぜんぶリセット
         </button>
-        <button id="btn-custom-play" class="flex-1 py-3 bg-emerald-500 text-white font-bold text-sm rounded-xl shadow-md hover:bg-emerald-600 transition flex items-center justify-center gap-2">
+        <button id="btn-custom-play" class="flex-1 py-3.5 bg-emerald-500 text-white font-bold text-base rounded-xl shadow-md active:bg-emerald-600 transition flex items-center justify-center gap-2">
           <i class="fas fa-play"></i>
-          <span>これで保存してスタート！</span>
+          <span>保存してスタート！</span>
         </button>
       </div>
     </div>
 
     <!-- 3. ゲームプレイ画面 -->
     <div id="screen-game" class="hidden w-full flex flex-col items-center gap-4 animate-pop-in">
-      <div class="w-full bg-white rounded-2xl p-4 shadow-md border-2 border-amber-200 flex flex-col items-center gap-3">
+      <div class="w-full bg-white rounded-3xl p-4 md:p-5 shadow-md border-2 border-amber-200 flex flex-col items-center gap-3">
         <div class="flex justify-between items-center w-full">
-          <span class="text-[10px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-600">プレイ中</span>
-          <button id="btn-quit" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition">
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">プレイ中</span>
+          <button id="btn-quit" class="text-xs font-bold text-slate-500 active:text-slate-700 px-3 py-1.5 rounded-full bg-slate-100 transition">
             <i class="fas fa-times"></i> やめる
           </button>
         </div>
-        <button id="btn-replay-voice" class="bubble-btn flex items-center gap-2 px-5 py-2.5 bg-sky-500 text-white font-bold rounded-full shadow-md hover:bg-sky-600 transition">
-          <i class="fas fa-volume-up text-lg animate-pulse"></i>
+        <button id="btn-replay-voice" class="bubble-btn flex items-center gap-2 px-6 py-3 bg-sky-500 active:bg-sky-600 text-white font-bold rounded-full shadow-md transition text-base md:text-lg">
+          <i class="fas fa-volume-up text-xl animate-pulse"></i>
           <span>もういちど、おとをきく</span>
         </button>
-        <p id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 text-center min-h-[40px] px-2 leading-tight">
+        <p id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 text-center min-h-[48px] px-2 leading-snug flex items-center justify-center">
           よみこみちゅう...
         </p>
       </div>
 
+      <!-- 解答選択カード（大きなタップ範囲） -->
       <div class="w-full grid grid-cols-2 gap-4 md:gap-6 mt-2">
-        <button id="choice-a" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 hover:border-amber-400 flex flex-col items-center gap-3 aspect-square justify-center relative group">
-          <div class="w-full h-full max-h-[180px] flex items-center justify-center rounded-2xl overflow-hidden bg-amber-50/50">
-            <img id="img-a" src="" alt="選択肢A" class="object-contain w-full h-full hidden" onerror="this.classList.add('hidden'); document.getElementById('emoji-a').classList.remove('hidden');">
-            <span id="emoji-a" class="text-6xl md:text-8xl">❓</span>
+        <button id="choice-a" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 active:border-amber-400 flex flex-col items-center gap-2 aspect-square justify-center relative select-none">
+          <div class="w-full h-full max-h-[160px] md:max-h-[220px] flex items-center justify-center rounded-2xl overflow-hidden bg-amber-50/50 pointer-events-none">
+            <img id="img-a" src="" alt="選択肢A" class="object-contain w-full h-full hidden pointer-events-none" onerror="this.classList.add('hidden'); document.getElementById('emoji-a').classList.remove('hidden');">
+            <span id="emoji-a" class="text-6xl md:text-8xl pointer-events-none">❓</span>
           </div>
-          <span id="label-a" class="text-lg md:text-xl font-bold text-slate-700">A</span>
+          <span id="label-a" class="text-lg md:text-2xl font-bold text-slate-700 pointer-events-none">A</span>
         </button>
 
-        <button id="choice-b" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 hover:border-amber-400 flex flex-col items-center gap-3 aspect-square justify-center relative group">
-          <div class="w-full h-full max-h-[180px] flex items-center justify-center rounded-2xl overflow-hidden bg-amber-50/50">
-            <img id="img-b" src="" alt="選択肢B" class="object-contain w-full h-full hidden" onerror="this.classList.add('hidden'); document.getElementById('emoji-b').classList.remove('hidden');">
-            <span id="emoji-b" class="text-6xl md:text-8xl">❓</span>
+        <button id="choice-b" class="bubble-btn choice-card bg-white rounded-3xl p-3 md:p-5 shadow-lg border-4 border-slate-200 active:border-amber-400 flex flex-col items-center gap-2 aspect-square justify-center relative select-none">
+          <div class="w-full h-full max-h-[160px] md:max-h-[220px] flex items-center justify-center rounded-2xl overflow-hidden bg-amber-50/50 pointer-events-none">
+            <img id="img-b" src="" alt="選択肢B" class="object-contain w-full h-full hidden pointer-events-none" onerror="this.classList.add('hidden'); document.getElementById('emoji-b').classList.remove('hidden');">
+            <span id="emoji-b" class="text-6xl md:text-8xl pointer-events-none">❓</span>
           </div>
-          <span id="label-b" class="text-lg md:text-xl font-bold text-slate-700">B</span>
+          <span id="label-b" class="text-lg md:text-2xl font-bold text-slate-700 pointer-events-none">B</span>
         </button>
       </div>
     </div>
 
     <!-- 4. まる・ばつ判定演出オーバーレイ -->
-    <div id="overlay-judgment" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div id="judgment-content" class="bg-white rounded-3xl p-8 max-w-sm mx-4 flex flex-col items-center shadow-2xl border-4 border-amber-300 text-center animate-pop-in">
-        <span id="judgment-icon" class="text-9xl mb-4"></span>
+    <div id="overlay-judgment" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+      <div id="judgment-content" class="bg-white rounded-3xl p-6 md:p-8 max-w-sm w-full flex flex-col items-center shadow-2xl border-4 border-amber-300 text-center animate-pop-in">
+        <span id="judgment-icon" class="text-8xl md:text-9xl mb-3"></span>
         <h3 id="judgment-title" class="text-3xl font-bold mb-2"></h3>
-        <p id="judgment-comment" class="text-lg text-slate-600 font-bold mb-4"></p>
-        <button id="btn-next" class="bubble-btn px-8 py-4 bg-amber-500 text-white font-bold text-xl rounded-full shadow-md hover:bg-amber-600 transition flex items-center gap-2">
+        <p id="judgment-comment" class="text-base md:text-lg text-slate-600 font-bold mb-6"></p>
+        <button id="btn-next" class="bubble-btn w-full py-4 bg-amber-500 active:bg-amber-600 text-white font-bold text-xl rounded-full shadow-md transition flex items-center justify-center gap-2">
           <span>つぎへすすむ</span>
           <i class="fas fa-arrow-right"></i>
         </button>
@@ -273,25 +307,25 @@
     </div>
 
     <!-- 5. 結果発表（リザルト）画面 -->
-    <div id="screen-result" class="hidden w-full flex flex-col items-center text-center gap-6 py-6 animate-pop-in">
-      <div class="relative">
+    <div id="screen-result" class="hidden w-full flex flex-col items-center text-center gap-6 py-4 animate-pop-in">
+      <div class="relative py-2">
         <span id="result-trophy" class="text-8xl block animate-bounce-slow">🏆</span>
         <div class="absolute -top-4 -right-4 -left-4 flex justify-between text-4xl">
           <span>✨</span><span>🌟</span><span>✨</span>
         </div>
       </div>
       <div>
-        <h2 class="text-3xl font-bold text-amber-800 mb-1">おしまい！</h2>
-        <p class="text-amber-600 text-lg font-bold">さいごまで よくがんばったね！</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-amber-800 mb-1">おしまい！</h2>
+        <p class="text-amber-600 text-base md:text-lg font-bold">さいごまで よくがんばったね！</p>
       </div>
       <div class="bg-white rounded-3xl p-6 shadow-xl border-4 border-amber-300 max-w-md w-full">
         <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">せいかいした かず</p>
         <div class="text-6xl md:text-7xl font-bold text-orange-500 my-2">
           <span id="result-score">0</span> <span class="text-3xl text-slate-700">/ <span class="result-total-num">5</span> 問</span>
         </div>
-        <p id="result-evaluation" class="text-lg text-slate-700 font-bold mt-2"></p>
+        <p id="result-evaluation" class="text-base md:text-lg text-slate-700 font-bold mt-2"></p>
       </div>
-      <button id="btn-restart" class="bubble-btn px-10 py-5 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-bold text-2xl rounded-full shadow-[0_8px_0_#059669] hover:shadow-[0_4px_0_#059669] hover:translate-y-1 active:translate-y-2 border-2 border-white transition-all duration-150 flex items-center gap-3">
+      <button id="btn-restart" class="bubble-btn px-10 py-5 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-bold text-2xl rounded-full shadow-[0_8px_0_#059669] active:shadow-[0_2px_0_#059669] border-2 border-white transition-all flex items-center gap-3">
         <i class="fas fa-rotate-left"></i>
         <span>もう一回あそぶ！</span>
       </button>
@@ -299,21 +333,45 @@
 
   </main>
 
-  <footer class="w-full text-center text-[10px] text-amber-600/60 py-2">
-    © こどもクイズあぷり - エクスポート＆インポート機能対応
+  <footer class="w-full text-center text-xs text-amber-700/60 py-2">
+    © こどもクイズあぷり - iPad対応版
   </footer>
 
   <!-- エラーモーダル -->
-  <div id="error-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-    <div class="bg-white p-6 rounded-2xl max-w-sm mx-4 text-center border-4 border-rose-300 shadow-2xl">
+  <div id="error-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="bg-white p-6 rounded-3xl max-w-sm w-full text-center border-4 border-rose-300 shadow-2xl">
       <span class="text-5xl">⚠️</span>
       <h4 class="text-xl font-bold text-rose-600 my-2">おっと！エラーがおきたよ</h4>
       <p id="error-message-text" class="text-slate-600 text-sm mb-4"></p>
-      <button onclick="document.getElementById('error-modal').classList.add('hidden')" class="px-6 py-2 bg-slate-500 text-white font-bold rounded-full text-sm">とじる</button>
+      <button onclick="document.getElementById('error-modal').classList.add('hidden')" class="px-6 py-2.5 bg-slate-500 active:bg-slate-600 text-white font-bold rounded-full text-sm">とじる</button>
     </div>
   </div>
 
   <script>
+    // ----------------------------------------------------
+    // iPad・タッチ環境用ズーム防止＆レスポンス補正スクリプト
+    // ----------------------------------------------------
+    document.addEventListener('gesturestart', function(e) {
+      e.preventDefault(); // ピンチイン・ピンチアウトでのズームを防止
+    }, { passive: false });
+
+    document.addEventListener('gesturechange', function(e) {
+      e.preventDefault();
+    }, { passive: false });
+
+    // ダブルタップによる画面ズームをJSレベルで強力に防止
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', function(e) {
+      const now = (new Date()).getTime();
+      if (now - lastTouchEnd <= 300) {
+        // ボタンやテキスト入力欄以外へのダブルタップでの拡大を無効化
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+        }
+      }
+      lastTouchEnd = now;
+    }, false);
+
     // ----------------------------------------------------
     // State・デフォルトデータ
     // ----------------------------------------------------
@@ -421,7 +479,6 @@
         } catch (err) {
           alert("読み込みに失敗しました。ただしいクイズファイルを選んでね！");
         }
-        // インプットリセット
         event.target.value = "";
       };
       reader.readAsText(file);
@@ -454,7 +511,7 @@
         const gain = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.12, start);
+        gain.gain.setValueAtTime(0.15, start);
         gain.gain.exponentialRampToValueAtTime(0.01, start + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -485,7 +542,7 @@
     }
 
     // ----------------------------------------------------
-    // DOM
+    // DOM要素
     // ----------------------------------------------------
     const screenStart = document.getElementById("screen-start");
     const screenCustomMaker = document.getElementById("screen-custom-maker");
@@ -556,11 +613,11 @@
     // ----------------------------------------------------
     function updateQuestionCountUI() {
       if (questionCountSetting === 5) {
-        btnCount5.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 bg-amber-500 text-white shadow-sm";
-        btnCount10.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700 hover:bg-white/50";
+        btnCount5.className = "flex-1 py-2 text-xs md:text-sm font-bold rounded-full transition-all bg-amber-500 text-white shadow-sm";
+        btnCount10.className = "flex-1 py-2 text-xs md:text-sm font-bold rounded-full transition-all text-amber-700 active:bg-white/50";
       } else {
-        btnCount10.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 bg-amber-500 text-white shadow-sm";
-        btnCount5.className = "flex-1 py-2 text-xs font-bold rounded-full transition-all duration-200 text-amber-700 hover:bg-white/50";
+        btnCount10.className = "flex-1 py-2 text-xs md:text-sm font-bold rounded-full transition-all bg-amber-500 text-white shadow-sm";
+        btnCount5.className = "flex-1 py-2 text-xs md:text-sm font-bold rounded-full transition-all text-amber-700 active:bg-white/50";
       }
       customTotalHeader.textContent = questionCountSetting;
     }
@@ -631,7 +688,7 @@
     btnSoundTest.addEventListener("click", () => {
       activateAudio();
       playCorrectSound();
-      fallbackWebSpeech("おとが出ました！準備オッケー！");
+      speakVoiceText("おとが出ました！準備オッケー！");
     });
 
     btnStartGame.addEventListener("click", () => {
@@ -683,6 +740,10 @@
       customPageNum.textContent = `${index + 1} / ${questionCountSetting}`;
       btnCustomPrev.disabled = index === 0;
       btnCustomNextItem.disabled = index === (questionCountSetting - 1);
+      
+      btnCustomPrev.style.opacity = index === 0 ? "0.4" : "1.0";
+      btnCustomNextItem.style.opacity = index === (questionCountSetting - 1) ? "0.4" : "1.0";
+
       const q = customQuestions[index];
       inputQText.value = q.text || "";
       inputAName.value = q.choiceA.name || "";
@@ -751,16 +812,24 @@
       choiceA.className = choiceA.className.replace(/border-(emerald|rose|amber)-500/, "border-slate-200");
       choiceB.className = choiceB.className.replace(/border-(emerald|rose|amber)-500/, "border-slate-200");
       choiceA.disabled = false; choiceB.disabled = false;
+      
       speakCurrentQuestion();
       questionText.textContent = q.text;
     }
 
     function speakCurrentQuestion() {
       const q = selectedQuestions[currentQuestionIdx];
-      stopVoice(); activateAudio();
+      speakVoiceText(q.voiceText);
+    }
+
+    function speakVoiceText(text) {
+      stopVoice(); 
+      activateAudio();
       if ('speechSynthesis' in window) {
-        const utterance = new SpeechSynthesisUtterance(q.voiceText);
-        utterance.lang = 'ja-JP'; utterance.rate = 1.0; utterance.pitch = 1.25;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP'; 
+        utterance.rate = 0.95; // 子供に聞き取りやすいよう少しゆったり
+        utterance.pitch = 1.2;
         window.speechSynthesis.speak(utterance);
       }
     }
@@ -771,8 +840,10 @@
       const q = selectedQuestions[currentQuestionIdx];
       choiceA.disabled = true; choiceB.disabled = true; stopVoice();
       const isCorrect = choiceLetter === q.answer;
+      
       if (choiceLetter === "A") choiceA.classList.add("border-amber-500");
       else choiceB.classList.add("border-amber-500");
+
       setTimeout(() => {
         if (isCorrect) {
           score++; playCorrectSound();
@@ -786,7 +857,7 @@
           judgmentComment.textContent = `正解は 「${q.answer === "A" ? q.choiceA.name : q.choiceB.name}」 だよ！`;
         }
         overlayJudgment.classList.remove("hidden");
-      }, 300);
+      }, 200);
     }
 
     btnNext.addEventListener("click", () => {
@@ -806,6 +877,7 @@
       else { resultTrophy.textContent = "🎈"; resultEvaluation.textContent = "いっしょにあそべてうれしいよ！😊"; }
     }
 
+    // タッチ・クリック両方でスムーズに反応させるイベントハンドラー
     choiceA.addEventListener("click", () => selectAnswer("A"));
     choiceB.addEventListener("click", () => selectAnswer("B"));
     btnReplayVoice.addEventListener("click", speakCurrentQuestion);
